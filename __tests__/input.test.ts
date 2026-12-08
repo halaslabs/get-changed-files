@@ -30,18 +30,18 @@ test('get valid inputs', () => {
 // test when format is missing we throw an error
 test('format is not valid', async () => {
   setInputs('foo')
-  expect(() => getInputs()).toThrowError()
+  expect(() => getInputs()).toThrow()
 })
 // test when format is not valid type we throw an error
 test('format is missing', () => {
   process.env['INPUT_TOKEN'] = 'token'
-  expect(() => getInputs()).toThrowError()
+  expect(() => getInputs()).toThrow()
 })
 
 // test when token is missing we throw an error
 test('token is missing', () => {
   process.env['INPUT_FORMAT'] = 'csv'
-  expect(() => getInputs()).toThrowError()
+  expect(() => getInputs()).toThrow()
 })
 
 // test path-filters is optional
@@ -82,7 +82,7 @@ test('glob to regex', () => {
 // test path-filters throws error when not a glob or regexp
 test('invalid path-filter', () => {
   setInputs('csv', 'token', ['foo'])
-  expect(() => getInputs()).toThrowError()
+  expect(() => getInputs()).toThrow()
 })
 
 // test path-exclusions is optional
@@ -123,5 +123,5 @@ test('glob to regex', () => {
 // test path-exclusions throws error when not a glob or regexp
 test('invalid path-exclusion', () => {
   setInputs('csv', 'token', [], ['foo'])
-  expect(() => getInputs()).toThrowError()
+  expect(() => getInputs()).toThrow()
 })
