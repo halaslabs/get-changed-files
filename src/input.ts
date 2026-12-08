@@ -2,7 +2,7 @@ import * as core from '@actions/core'
 import type {Format} from './types'
 import isGLob from 'is-glob'
 import globRegex from 'glob-regex'
-import {InputOptions} from '@actions/core'
+import type {InputOptions} from '@actions/core'
 
 interface Inputs {
   format: Format
