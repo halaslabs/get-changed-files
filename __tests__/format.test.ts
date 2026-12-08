@@ -62,17 +62,17 @@ test('space-delimited format', () => {
 test('space-delimited error thrown when file name includes a space', () => {
   let files = getFiles()
   files[0].filename = 'added a new file.txt'
-  expect(() => formatFiles(files, 'space-delimited')).toThrowError()
+  expect(() => formatFiles(files, 'space-delimited')).toThrow()
 })
 
 //test error thrown when file status is not supported
 test('error thrown when file status is not supported', () => {
   let files = getFiles()
   files[0].status = 'unchanged'
-  expect(() => formatFiles(files, 'space-delimited')).toThrowError()
+  expect(() => formatFiles(files, 'space-delimited')).toThrow()
 })
 
 //test when format is invalid
 test('error thrown format is invalid', () => {
-  expect(() => formatFiles(getFiles(), 'foo' as Format)).toThrowError()
+  expect(() => formatFiles(getFiles(), 'foo' as Format)).toThrow()
 })
